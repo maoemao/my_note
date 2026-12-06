@@ -2,6 +2,10 @@
 
 一个面向 **AI 应用开发初学者**、专为 **8G 内存 Mac** 调优的个人笔记整理与 **双引擎 Hybrid RAG（本地 Ollama vs 云端 Gemini）同屏对比实验室**。零重型向量数据库依赖，直接基于 SQLite + FastAPI + React 运行。
 
+<p align="center">
+  <img src="./docs/images/rag-compare.png" width="92%" alt="MyNote 双引擎 RAG 同屏对比与 6 步白盒执行记录" />
+</p>
+
 ---
 
 ## 核心特性
