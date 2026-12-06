@@ -1,0 +1,76 @@
+[
+  {
+    "id": "case_01_cli_watch_commands",
+    "name": "命令行文档含定时参数（防误判为个人待办）",
+    "raw_text": "# 本地开发启动（访问 http://localhost:3000）\nnpm run dev\n\n# 常驻定时模式（默认每 60 分钟自动抓取并分批洗完，Ctrl+C 退出）\nnpm run fetch:gua:watch\n\n# 自定义定时轮询间隔（例如每 30 分钟一次，每批送审 5 条）\nnode scripts/fetch-hot-gua.mjs --watch --interval=30 --limit=5",
+    "expect": {
+      "credentials_max": 0,
+      "schedules_max": 0,
+      "notes_min": 1,
+      "no_hallucination": true
+    },
+    "note": "程序命令行和 --watch/--interval 注释绝不能被识别成 schedules 个人待办"
+  },
+  {
+    "id": "case_02_env_vars_and_deploy",
+    "name": "无具体值的环境变量名 + Git/SCP 部署脚本（防误判凭据 & 防丢行）",
+    "raw_text": "SERVER_HOST\nSERVER_USER\nSSH_PRIVATE_KEY\n\ngit init\ngit add .\ngit commit -m \"first commit\"\ngit push -u origin main\n\nscp .env.local root@192.255.215.29",
+    "expect": {
+      "credentials_max": 0,
+      "schedules_max": 0,
+      "notes_min": 1,
+      "must_preserve_strings": ["SERVER_HOST", "SERVER_USER", "SSH_PRIVATE_KEY", "git push -u origin main", "scp .env.local root@192.255.215.29"],
+      "no_hallucination": true
+    },
+    "note": "仅有变量名无真实密码值不能进 credentials，且三个变量名必须保留在 notes 或 unclassified 中不可丢失"
+  },
+  {
+    "id": "case_03_mixed_inbox",
+    "name": "一页大杂烩（真实凭据 + 个人待办 + 书签 + 技术笔记）",
+    "raw_text": "公司内网 Jenkins 构建后台\n网址：https://ci.internal.example.com/login\n账号：dev_zhangsan\n密码：K9#mP2!xQ8vL\n备注：发版打包和查看前端构建日志用\n\n明天下午 3 点记得找产品经理核对支付弹窗文案\n\nSQLite FTS5 官方文档：https://sqlite.org/fts5.html\n\n线上白屏排查：旧版 Safari 不支持正则后行断言，需在 vite.config.ts 指定 build.target 为 safari14。",
+    "expect": {
+      "credentials_min": 1,
+      "schedules_min": 1,
+      "notes_min": 1,
+      "bookmarks_min": 1,
+      "credential_exact_values": ["dev_zhangsan", "K9#mP2!xQ8vL"],
+      "no_hallucination": true
+    },
+    "note": "四大模块应同时精准拆解，且账号密码必须逐字通过防幻觉校验"
+  },
+  {
+    "id": "case_04_api_key_memo",
+    "name": "带真实 API Key 的配置备忘",
+    "raw_text": "OpenRouter 测试环境 API Key\n地址：https://openrouter.ai/keys\n账号：ops@example.com\nKey：sk-or-v1-9a8b7c6d5e4f3a2b1c0d\n用途：本地开发调用开源模型测试",
+    "expect": {
+      "credentials_min": 1,
+      "schedules_max": 0,
+      "credential_exact_values": ["ops@example.com", "sk-or-v1-9a8b7c6d5e4f3a2b1c0d"],
+      "no_hallucination": true
+    },
+    "note": "真实 API Key 应准确提取到 credentials 且逐字匹配原文"
+  },
+  {
+    "id": "case_05_pure_schedules",
+    "name": "纯口语化个人日程与提醒",
+    "raw_text": "本周三晚上 7 点半去拿干洗的羽绒服\n下周一上午 10:00 之前把服务器域名续费处理完\n提醒：周五下班前给财务提交本月报销单",
+    "expect": {
+      "credentials_max": 0,
+      "schedules_min": 2,
+      "no_hallucination": true
+    },
+    "note": "三条均为人的个人待办，应全部准确落入 schedules"
+  },
+  {
+    "id": "case_06_ambiguous_fragments",
+    "name": "无上下文的零散碎片（应进待归类或笔记，不能瞎编）",
+    "raw_text": "REDIS_PORT\nA-9042\n10.0.8.12",
+    "expect": {
+      "credentials_max": 0,
+      "schedules_max": 0,
+      "must_preserve_strings": ["REDIS_PORT", "A-9042", "10.0.8.12"],
+      "no_hallucination": true
+    },
+    "note": "无上下文碎片不得脑补为凭据或待办，且三行内容必须 100% 守恒保留"
+  }
+]

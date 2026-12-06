@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.md-body h1 {
+  @apply text-xl font-semibold text-neutral-900 mt-4 mb-2 pb-1 border-b border-neutral-200;
+}
+.md-body h2 {
+  @apply text-lg font-semibold text-neutral-900 mt-4 mb-2;
+}
+.md-body h3 {
+  @apply text-base font-semibold text-neutral-800 mt-3 mb-1.5;
+}
+.md-body p {
+  @apply text-sm leading-relaxed text-neutral-700 my-2;
+}
+.md-body ul {
+  @apply list-disc pl-5 my-2 space-y-1 text-sm text-neutral-700;
+}
+.md-body ol {
+  @apply list-decimal pl-5 my-2 space-y-1 text-sm text-neutral-700;
+}
+.md-body code {
+  @apply font-mono text-xs bg-neutral-100 text-neutral-800 px-1.5 py-0.5 rounded;
+}
+.md-body pre {
+  @apply bg-neutral-900 text-neutral-100 p-3 rounded-lg overflow-x-auto my-2.5 text-xs;
+}
+.md-body pre code {
+  @apply bg-transparent text-neutral-100 p-0;
+}
+.md-body blockquote {
+  @apply border-l-2 border-neutral-300 pl-3 text-neutral-600 italic my-2;
+}
+.md-body a {
+  @apply text-blue-600 underline underline-offset-2 hover:text-blue-700;
+}
+.md-body table {
+  @apply w-full border-collapse text-xs my-2;
+}
+.md-body th,
+.md-body td {
+  @apply border border-neutral-200 px-2.5 py-1.5 text-left;
+}
+.md-body th {
+  @apply bg-neutral-50 font-medium text-neutral-700;
+}
